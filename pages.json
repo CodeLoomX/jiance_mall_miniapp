@@ -30,7 +30,13 @@
   }, {
     "path": "pages/course/index",
     "style": {
-      "navigationBarTitleText": "认证课程"
+      "navigationBarTitleText": "认证课程",
+      "enablePullDownRefresh": true
+    }
+  }, {
+    "path": "pages/course/detail",
+    "style": {
+      "navigationBarTitleText": "课程详情"
     }
   }, {
     "path": "pages/mall/index",

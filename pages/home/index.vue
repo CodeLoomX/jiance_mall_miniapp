@@ -113,22 +113,22 @@
           class="course-card"
           @tap="handleCourseTap(course)"
         >
-          <view :class="['course-brand-box', course.brand === 'RedHat' ? 'is-redhat' : 'is-h3c']">
+          <view :class="['course-brand-box', (course.category || course.brand) === 'RedHat' ? 'is-redhat' : 'is-h3c']">
             <image
               class="course-brand-img"
-              :src="course.brand === 'RedHat' ? '/static/images/icons/redhat.png' : '/static/images/icons/h3c.png'"
+              :src="(course.category || course.brand) === 'RedHat' ? '/static/images/icons/redhat.png' : '/static/images/icons/h3c.png'"
               mode="aspectFit"
             />
           </view>
           <view class="course-info">
-            <view class="course-name">{{ course.title }}</view>
-            <view v-if="course.subtitle" class="course-sub">{{ course.subtitle }}</view>
+            <view class="course-name">{{ course.shortTitle || course.name || course.title }}</view>
+            <view v-if="course.deliveryDesc || course.subtitle" class="course-sub">{{ course.deliveryDesc || course.subtitle }}</view>
             <view class="course-meta">
-              <text :class="['course-tag', course.brand === 'RedHat' ? 'is-redhat-tag' : '']">
-                {{ course.tagText || '线下开班' }}
+              <text :class="['course-tag', (course.category || course.brand) === 'RedHat' ? 'is-redhat-tag' : '']">
+                {{ course.tagText || ((course.category || course.brand) === 'RedHat' ? '红帽认证' : '线下开班') }}
               </text>
               <text v-if="course.priceFen" class="course-price">¥{{ formatYuan(course.priceFen) }}</text>
-              <text v-else-if="course.lessonHours" class="course-hours">{{ course.lessonHours }}</text>
+              <text v-if="course.hoursDesc || course.lessonHours" class="course-hours">{{ course.hoursDesc || course.lessonHours }}</text>
             </view>
           </view>
           <view class="course-cta-btn">去报名</view>
@@ -289,7 +289,7 @@ const PREVIEW_PRODUCTS = [
   }
 ]
 
-const displayCourses = computed(() => (hotCourses.value.length ? hotCourses.value : PREVIEW_COURSES))
+const displayCourses = computed(() => (hotCourses.value.length ? hotCourses.value.slice(0, 2) : PREVIEW_COURSES))
 const displayProducts = computed(() => (hotProducts.value.length ? hotProducts.value.slice(0, 4) : PREVIEW_PRODUCTS))
 
 function markImageBroken(id) {

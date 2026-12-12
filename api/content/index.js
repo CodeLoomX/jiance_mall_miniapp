@@ -20,7 +20,7 @@ export function searchHome(keyword) {
   return request({
     url: '/miniapp/content/home/search',
     method: 'get',
-    params: { keyword },
+    params: { q: keyword },
     headers: { isToken: false }
   })
 }

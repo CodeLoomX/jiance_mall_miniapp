@@ -50,10 +50,12 @@
             @tap="openCourse(item)"
           >
             <view class="item-main">
-              <text class="item-badge blue">{{ item.brand || '课程' }}</text>
-              <text class="item-title">{{ item.title }}</text>
+              <text class="item-badge blue">{{ item.category || item.brand || '课程' }}</text>
+              <text class="item-title">{{ item.name || item.title }}</text>
             </view>
-            <view v-if="item.subtitle" class="item-sub">{{ item.subtitle }}</view>
+            <view v-if="item.hoursDesc || item.deliveryDesc || item.subtitle" class="item-sub">
+              {{ [item.hoursDesc, item.deliveryDesc || item.subtitle].filter(Boolean).join(' · ') }}
+            </view>
           </view>
         </view>
 

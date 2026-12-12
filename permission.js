@@ -13,6 +13,7 @@ const whiteList = [
   '/pages/home/notice-detail',
   '/pages/home/search',
   '/pages/course/index',
+  '/pages/course/detail',
   '/pages/mall/index',
   '/pages/academy/index',
   '/pages/mine/index',
