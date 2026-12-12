@@ -1,3 +1,13 @@
+# 建策科技微信小程序
+
+用 HBuilderX 打开仓库根目录，选择「运行 → 运行到小程序模拟器 → 微信开发者工具」。在 `pages/` 中按用户入口组织页面，在 `api/` 中按业务组织请求。新增页面时同步维护 `pages.json`。
+
+目前使用模板的登录页和演示接口。接入真实数据前先核对 `manifest.json` 中的微信 AppID 和 `config.js` 中的后端地址。
+
+三端功能分工和接口示例见后端仓库的[开发指南](https://github.com/CodeLoomX/jiance_mall_backend/blob/master/doc/开发指南.md)。本地路径为 `../jiance_mall_backend/doc/开发指南.md`。
+
+## 上游模板说明
+
 <p align="center">
 	<img alt="logo" src="https://oscimg.oschina.net/oscnet/up-43e3941654fa3054c9684bf53d1b1d356a1.png">
 </p>
